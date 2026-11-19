@@ -1,0 +1,214 @@
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f0f8;
+    color: #333;
+    text-align: center;
+}
+
+/* BARRA SUPERIOR */
+.barra_superior {
+    background-color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.contenedor_progreso {
+    width: 65%;
+}
+
+.avance_progreso {
+    width: 100%;
+    height: 12px;
+    background-color: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.relleno_progreso {
+    width: 20%;
+    height: 100%;
+    background-color: #58cc02;
+    border-radius: 20px;
+}
+
+.caja_vidas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.caja_puntaje {
+    margin-left: 10px;
+    color: #e5a000;
+}
+
+/* LECCIONES */
+section {
+    display: none;
+    min-height: 85vh;
+    padding: 40px 20px;
+    border-radius: 15px;
+}
+
+#leccion1 {
+    display: block;
+}
+
+/* TÍTULOS */
+section h3 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+section h1 {
+    font-size: 30px;
+    margin-bottom: 35px;
+    color: #292929;
+}
+
+/* CONTENEDOR DE TARJETAS */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+}
+
+/* TARJETAS */
+.card {
+    width: 180px;
+    min-height: 180px;
+    background-color: white;
+    border: 3px solid #ddd;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    padding: 15px;
+    transition: 0.3s;
+    box-shadow: 0 4px 0 #ccc;
+}
+
+.card img {
+    width: 100%;
+    max-height: 140px;
+    object-fit: contain;
+}
+
+.card h3 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #a855f7;
+}
+
+/* TARJETA SELECCIONADA */
+.card.seleccionada {
+    border: 4px solid #7c3aed;
+    background-color: #f3e8ff;
+    transform: scale(1.05);
+}
+
+/* BOTONES */
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+button {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* BOTÓN COMPROBAR */
+.comprobar {
+    background-color: #58cc02;
+    color: white;
+    box-shadow: 0 4px 0 #46a302;
+}
+
+.comprobar:hover {
+    background-color: #46a302;
+    transform: translateY(-2px);
+}
+
+/* BOTÓN SALTAR */
+.saltar {
+    background-color: #e5e5e5;
+    color: #555;
+    box-shadow: 0 4px 0 #bbb;
+}
+
+.saltar:hover {
+    background-color: #ccc;
+}
+
+/* RESULTADOS */
+.resultado {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 600px) {
+
+    .barra_superior {
+        padding: 15px;
+    }
+
+    section {
+        padding: 30px 15px;
+    }
+
+    section h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        gap: 15px;
+    }
+
+    .card {
+        width: 130px;
+        min-height: 130px;
+    }
+
+    .card img {
+        max-height: 100px;
+    }
+
+    .botones {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    button {
+        width: 90%;
+    }
+}

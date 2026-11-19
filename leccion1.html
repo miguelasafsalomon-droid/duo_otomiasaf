@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lección</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <p class="palabra-nueva">PALABRA NUEVA</p>
+
+        <h1>¿Cuál de estos es el gato?</h1>
+
+        <div class="opciones">
+
+            <!-- Tarjeta 1: Naranxa, palabra nueva -->
+            <div class="card">
+                <img src="img/naranja.png" alt="Naranja">
+
+                <p>Naranxa</p>
+
+                <audio controls preload="auto">
+                    <source src="audio/Naranxa.ogg" type="audio/ogg">
+                    Tu navegador no soporta audio.
+                </audio>
+            </div>
+
+            <!-- Tarjeta 2: Badu -->
+            <div class="card opcion" data-respuesta="Badu">
+                <img src="img/pato.jpg" alt="Badu">
+
+                <p>Badu</p>
+            </div>
+
+            <!-- Tarjeta 3: Mixtu, respuesta correcta -->
+            <div class="card opcion" data-respuesta="Mixtu">
+                <img src="img/gato.jpg" alt="Mixtu">
+
+                <p>Mixtu</p>
+            </div>
+
+        </div>
+
+        <button class="comprobar" type="button">
+            COMPROBAR
+        </button>
+
+    </div>
+
+</body>
+
+</html>
