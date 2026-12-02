@@ -199,7 +199,14 @@
         }
 
 
-
+        .botones {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-top: 55px;
+            flex-wrap: wrap;
+        }
 
         .boton {
             background: var(--verde);
@@ -213,6 +220,7 @@
             box-shadow: 0 4px 0 var(--verde-oscuro);
             transition: all 0.1s;
         }
+        
 
 
 
@@ -221,6 +229,33 @@
             transform: translateY(4px);
             box-shadow: none;
         }
+        /* BOTON REGRESAR A ZONA DE JUEGOS */
+.btn-regresar {
+    display: inline-block;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    padding: 14px 35px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 0 #1B4F91;
+    transition: all 0.2s;
+    position: relative; /* O fixed / absolute según el caso */
+  top: -20px;
+  left: 20px;
+}
+
+.btn-regresar:hover {
+    background: var(--azul-claro);
+    transform: translateY(-2px);
+}
+
+.btn-regresar:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
 
 
 
@@ -301,7 +336,11 @@
     </div>
 
 
-
+<div class="botones">
+    <a href="juegos.html" class="btn-regresar">
+       🎮 REGRESAR A LA ZONA DE JUEGOS
+    </a>
+</div>
 
     <div class="tablero" id="tablero"></div>
 

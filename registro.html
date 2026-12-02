@@ -3,151 +3,535 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Registro de Usuario</title>
-
+<title>Registro de Usuario | Otolingo</title>
 
 <style>
-    body{
-        font-family: Arial, sans-serif;
-        background:#f4f4f4;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        height:100vh;
+
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e5f8e9, #f4ffe8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+/* FORMULARIO */
+.formulario {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    width: 480px;
+    max-width: 100%;
+    box-shadow: 0 8px 0 #d0e8d5,
+                0 12px 30px rgba(0,0,0,0.08);
+    border: 2px solid #e5f1e7;
+}
+
+/* ENCABEZADO */
+.encabezado {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 55px;
+}
+
+.formulario h2 {
+    color: #58cc02;
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #777;
+    font-size: 14px;
+}
+
+/* ETIQUETAS */
+label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #444;
+}
+
+/* CAMPOS */
+input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e5e5e5;
+    border-radius: 12px;
+    background: #f7f7f7;
+    font-size: 15px;
+    color: #333;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus {
+    border-color: #58cc02;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(88,204,2,0.12);
+}
+
+input::placeholder {
+    color: #999;
+}
+
+input:invalid:not(:placeholder-shown) {
+    border-color: #ff6b6b;
+}
+
+input:valid:not(:placeholder-shown) {
+    border-color: #58cc02;
+}
+
+/* CONTRASEÑAS */
+.contenedor-password {
+    position: relative;
+}
+
+.contenedor-password input {
+    padding-right: 85px;
+}
+
+.ver-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #46a302;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 5px;
+}
+
+.ver-password:hover {
+    color: #285943;
+}
+
+/* REQUISITOS */
+.requisitos {
+    background: #f7f7f7;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.requisitos p {
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: bold;
+}
+
+.requisitos ul {
+    list-style: none;
+}
+
+.requisitos li {
+    margin: 6px 0;
+    color: #999;
+    transition: 0.2s;
+}
+
+.requisitos li::before {
+    content: "○ ";
+}
+
+.requisitos li.cumplido {
+    color: #389600;
+    font-weight: bold;
+}
+
+.requisitos li.cumplido::before {
+    content: "✓ ";
+}
+
+/* MENSAJE CONTRASEÑA */
+.estado-password {
+    font-size: 13px;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+/* BOTÓN */
+button.registrar {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    background: #58cc02;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 17px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #46a302;
+    transition: 0.15s;
+}
+
+button.registrar:hover {
+    background: #61df00;
+    transform: translateY(-2px);
+}
+
+button.registrar:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+button.registrar:disabled {
+    background: #aaa;
+    box-shadow: 0 5px 0 #888;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* MENSAJES */
+#mensaje {
+    margin-top: 20px;
+    padding: 14px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 12px;
+    display: none;
+}
+
+#mensaje.exito {
+    display: block;
+    background: #e5f8e9;
+    color: #389600;
+}
+
+#mensaje.error {
+    display: block;
+    background: #ffe5e5;
+    color: #c62828;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .formulario {
+        padding: 25px 20px;
     }
 
-
-    .formulario{
-        background:white;
-        padding:20px;
-        border-radius:10px;
-        width:400px;
-        box-shadow:0 0 10px rgba(0,0,0,.2);
+    .formulario h2 {
+        font-size: 25px;
     }
 
-
-    .formulario h2{
-        text-align:center;
+    input {
+        padding: 13px;
     }
+}
 
-
-    input{
-        width:100%;
-        padding:10px;
-        margin:8px 0;
-        border:1px solid #ccc;
-        border-radius:5px;
-    }
-
-
-    button{
-        width:100%;
-        padding:10px;
-        background:#28a745;
-        color:white;
-        border:none;
-        border-radius:5px;
-        cursor:pointer;
-    }
-
-
-    button:hover{
-        background:#218838;
-    }
-
-
-    #mensaje{
-        margin-top:10px;
-        text-align:center;
-    }
 </style>
-
-
 </head>
+
 <body>
 
-
 <div class="formulario">
-    <h2>Registro Usuario</h2>
 
+    <div class="encabezado">
+        <div class="logo">🦉</div>
+        <h2>Crear cuenta</h2>
+        <p class="subtitulo">¡Únete y comienza a aprender Otomí!</p>
+    </div>
 
     <form id="formRegistro">
-        <input type="text" name="nombre" placeholder="Nombre" required>
 
+        <label for="nombre">Nombre completo</label>
+        <input 
+            type="text" 
+            id="nombre"
+            name="nombre"
+            placeholder="Escribe tu nombre"
+            minlength="2"
+            maxlength="80"
+            autocomplete="name"
+            required>
 
-        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <label for="email">Correo electrónico</label>
+        <input 
+            type="email" 
+            id="email"
+            name="email"
+            placeholder="ejemplo@correo.com"
+            maxlength="150"
+            autocomplete="email"
+            required>
 
+        <label for="contraseña">Contraseña</label>
 
-        <input type="password" name="contrasena" maxlength="6" placeholder="Contraseña" required>
+        <div class="contenedor-password">
+            <input 
+                type="password" 
+                id="contraseña"
+                name="contraseña"
+                placeholder="Crea una contraseña"
+                minlength="8"
+                maxlength="64"
+                autocomplete="new-password"
+                required>
 
+            <button type="button" class="ver-password" onclick="mostrarPassword('contraseña', this)">
+                Mostrar
+            </button>
+        </div>
 
-        <input type="date" name="fecha_nac" required>
+        <div class="requisitos">
+            <p>Tu contraseña debe cumplir:</p>
 
+            <ul>
+                <li id="reqLongitud">8 caracteres mínimo</li>
+                <li id="reqMayuscula">Una letra mayúscula</li>
+                <li id="reqMinuscula">Una letra minúscula</li>
+                <li id="reqNumero">Un número</li>
+                <li id="reqSimbolo">Un símbolo</li>
+            </ul>
+        </div>
 
-        <input type="text" name="pais" placeholder="País" required>
+        <label for="confirmar">Confirmar contraseña</label>
 
+        <div class="contenedor-password">
+            <input 
+                type="password" 
+                id="confirmar"
+                name="confirmar"
+                placeholder="Repite tu contraseña"
+                maxlength="64"
+                autocomplete="new-password"
+                required>
 
-        <input type="number" name="nivel" min="1" max="99" placeholder="Nivel" required>
+            <button type="button" class="ver-password" onclick="mostrarPassword('confirmar', this)">
+                Mostrar
+            </button>
+        </div>
 
+        <p id="estadoPassword" class="estado-password"></p>
 
-        <button type="submit">Registrarse</button>
+        <label for="fecha_nac">Fecha de nacimiento</label>
+        <input 
+            type="date" 
+            id="fecha_nac"
+            name="fecha_nac"
+            required>
+
+        <label for="pais">País</label>
+        <input 
+            type="text" 
+            id="pais"
+            name="pais"
+            placeholder="Escribe tu país"
+            minlength="2"
+            maxlength="60"
+            autocomplete="country-name"
+            required>
+
+        <label for="nivel">Nivel de aprendizaje</label>
+        <input 
+            type="number" 
+            id="nivel"
+            name="nivel"
+            min="1"
+            max="99"
+            step="1"
+            placeholder="Del 1 al 99"
+            required>
+
+        <button type="submit" class="registrar" id="btnRegistrar">
+            🚀 Crear cuenta
+        </button>
+
     </form>
 
+    <div id="mensaje" role="status" aria-live="polite"></div>
 
-    <div id="mensaje"></div>
 </div>
 
-
 <script>
-document.getElementById("formRegistro")
-.addEventListener("submit", async function(e){
 
+/* ELEMENTOS */
+const form = document.getElementById("formRegistro");
+const password = document.getElementById("contraseña");
+const confirmar = document.getElementById("confirmar");
+const estadoPassword = document.getElementById("estadoPassword");
+const mensaje = document.getElementById("mensaje");
+const btnRegistrar = document.getElementById("btnRegistrar");
+
+/* FECHA MÁXIMA: HOY */
+document.getElementById("fecha_nac").max =
+    new Date().toISOString().split("T")[0];
+
+/* MOSTRAR U OCULTAR PASSWORD */
+function mostrarPassword(id, boton) {
+
+    const campo = document.getElementById(id);
+
+    if(campo.type === "password") {
+        campo.type = "text";
+        boton.textContent = "Ocultar";
+    } else {
+        campo.type = "password";
+        boton.textContent = "Mostrar";
+    }
+
+}
+
+/* VALIDAR REQUISITOS */
+function validarPassword() {
+
+    const valor = password.value;
+
+    document.getElementById("reqLongitud")
+    .classList.toggle("cumplido", valor.length >= 8);
+
+    document.getElementById("reqMayuscula")
+    .classList.toggle("cumplido", /[A-Z]/.test(valor));
+
+    document.getElementById("reqMinuscula")
+    .classList.toggle("cumplido", /[a-z]/.test(valor));
+
+    document.getElementById("reqNumero")
+    .classList.toggle("cumplido", /[0-9]/.test(valor));
+
+    document.getElementById("reqSimbolo")
+    .classList.toggle("cumplido", /[^A-Za-z0-9]/.test(valor));
+
+    const valida =
+        valor.length >= 8 &&
+        /[A-Z]/.test(valor) &&
+        /[a-z]/.test(valor) &&
+        /[0-9]/.test(valor) &&
+        /[^A-Za-z0-9]/.test(valor);
+
+    password.setCustomValidity(
+        valida ? "" : "La contraseña no cumple los requisitos."
+    );
+
+    validarCoincidencia();
+
+}
+
+/* VALIDAR COINCIDENCIA */
+function validarCoincidencia() {
+
+    if(confirmar.value === "") {
+        estadoPassword.textContent = "";
+        confirmar.setCustomValidity("");
+        return;
+    }
+
+    if(password.value === confirmar.value) {
+
+        estadoPassword.textContent = "✓ Las contraseñas coinciden";
+        estadoPassword.style.color = "#389600";
+        confirmar.setCustomValidity("");
+
+    } else {
+
+        estadoPassword.textContent = "✗ Las contraseñas no coinciden";
+        estadoPassword.style.color = "#c62828";
+        confirmar.setCustomValidity("Las contraseñas no coinciden.");
+
+    }
+
+}
+
+/* VALIDACIONES EN TIEMPO REAL */
+password.addEventListener("input", validarPassword);
+confirmar.addEventListener("input", validarCoincidencia);
+
+/* REGISTRO */
+form.addEventListener("submit", async function(e) {
 
     e.preventDefault();
 
+    validarPassword();
+    validarCoincidencia();
+
+    if(!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    mensaje.className = "";
+    mensaje.style.display = "none";
+
+    btnRegistrar.disabled = true;
+    btnRegistrar.textContent = "Registrando...";
 
     const datos = {
-        nombre: this.nombre.value,
-        email: this.email.value,
-        contrasena: this.contrasena.value,
-        fecha_nac: this.fecha_nac.value,
-        pais: this.pais.value,
-        nivel: this.nivel.value
+        nombre: document.getElementById("nombre").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        contraseña: password.value,
+        fecha_nac: document.getElementById("fecha_nac").value,
+        pais: document.getElementById("pais").value.trim(),
+        nivel: document.getElementById("nivel").value
     };
 
+    try {
 
-    try{
-
-
-        const respuesta = await fetch("registro.php",{
-            method:"POST",
-            headers:{
-                "Content-Type":"application/json"
+        const respuesta = await fetch("registro.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
             },
             body: JSON.stringify(datos)
         });
 
-
         const resultado = await respuesta.json();
 
+        mensaje.textContent = resultado.mensaje;
 
-        document.getElementById("mensaje").innerHTML =
-        resultado.mensaje;
+        if(respuesta.ok && resultado.estado) {
 
+            mensaje.className = "exito";
+            form.reset();
 
-        if(resultado.estado){
-            this.reset();
+            validarPassword();
+            validarCoincidencia();
+
+        } else {
+
+            mensaje.className = "error";
+
         }
 
+    } catch(error) {
 
-    }catch(error){
+        mensaje.textContent =
+            "No se pudo conectar con el servidor. Intenta nuevamente.";
+
+        mensaje.className = "error";
+
         console.error(error);
+
+    } finally {
+
+        btnRegistrar.disabled = false;
+        btnRegistrar.textContent = "🚀 Crear cuenta";
+
     }
 
-
 });
-</script>
 
+</script>
 
 </body>
 </html>
