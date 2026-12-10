@@ -1,4 +1,4 @@
-/* Configuración general */
+/* Estilos generales */
 * {
     margin: 0;
     padding: 0;
@@ -7,151 +7,164 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f7f7f7;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    line-height: 1.6;
+    background-color: #f4f7f2;
+}
+
+/* Menu vertical */
+#menu-lateral {
+    width: 220px;
+    height: 100vh;
+    background-color: #285943;
     padding: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
 }
 
-/* Contenedor principal */
-.contenedor {
-    width: 100%;
-    max-width: 800px;
-    background-color: white;
-    padding: 35px;
-    border-radius: 20px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-}
-
-/* Palabra nueva */
-.palabra-nueva {
-    color: #58cc02;
-    font-size: 14px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-}
-
-/* Título */
-h1 {
-    font-size: 28px;
-    color: #333;
+#menu-lateral h1 {
+    color: #f5d98b;
+    text-align: center;
     margin-bottom: 30px;
 }
 
-/* Opciones */
-.opciones {
+#menu-lateral ul {
+    list-style: none;
+}
+
+#menu-lateral li {
+    margin-bottom: 10px;
+}
+
+#menu-lateral a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 8px;
+}
+
+#menu-lateral a:hover {
+    color: #f5d98b;
+    background-color: #173d30;
+}
+
+/* Contenido principal */
+main {
+    margin-left: 220px;
+}
+
+/* Menu horizontal */
+nav {
+    background-color: #285943;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+nav ul {
     display: flex;
     justify-content: center;
+    list-style: none;
     gap: 20px;
     flex-wrap: wrap;
 }
 
-/* Tarjetas */
-.card {
-    width: 200px;
-    border: 2px solid #e5e5e5;
-    border-radius: 15px;
-    padding: 15px;
-    text-align: center;
-    background-color: white;
-    transition: 0.2s ease;
-}
-
-/* Imágenes */
-.card img {
-    width: 100%;
-    height: 140px;
-    object-fit: contain;
-    margin-bottom: 12px;
-}
-
-/* Texto de las tarjetas */
-.card p {
-    font-size: 20px;
-    font-weight: bold;
-    color: #333;
-    margin-bottom: 10px;
-}
-
-/* Tarjetas seleccionables */
-.card.opcion {
-    cursor: pointer;
-}
-
-.card.opcion:hover {
-    border-color: #84d8ff;
-    background-color: #f0fbff;
-    transform: translateY(-3px);
-}
-
-/* Tarjeta seleccionada */
-.card.opcion.seleccionada {
-    border: 3px solid #1cb0f6;
-    background-color: #ddf4ff;
-}
-
-/* Audio */
-audio {
-    width: 100%;
-    height: 35px;
-    margin-top: 5px;
-}
-
-/* Botón comprobar */
-.comprobar {
-    display: block;
-    width: 100%;
-    max-width: 300px;
-    margin: 35px auto 0;
-    padding: 15px;
-    background-color: #58cc02;
+nav a {
     color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 17px;
+    text-decoration: none;
     font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 4px 0 #46a302;
-    transition: 0.2s;
 }
 
-/* Efecto del botón */
-.comprobar:hover {
-    background-color: #61e002;
+nav a:hover {
+    color: #f5d98b;
 }
 
-.comprobar:active {
-    transform: translateY(3px);
-    box-shadow: 0 1px 0 #46a302;
+/* Secciones */
+section {
+    min-height: 100vh;
+    padding: 40px;
+    text-align: center;
+    scroll-margin-top: 60px;
 }
 
-/* Adaptación para celulares */
-@media (max-width: 600px) {
-    .contenedor {
-        padding: 20px;
+h2 {
+    margin-bottom: 20px;
+    color: #285943;
+}
+
+h3 {
+    margin-top: 20px;
+    color: #285943;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+/* Imagenes */
+/* Imagenes */
+/* Imagenes */
+.imagen {
+    width: 300px;
+    height: 200px;
+    border: 2px dashed #999;
+    margin: 20px auto;
+    overflow: hidden;
+}
+
+.imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Adaptacion para celulares */
+@media (max-width: 700px) {
+    #menu-lateral {
+        width: 150px;
+        padding: 10px;
     }
 
-    h1 {
-        font-size: 23px;
+    #menu-lateral h1 {
+        font-size: 20px;
     }
 
-    .opciones {
-        gap: 12px;
+    #menu-lateral a {
+        font-size: 11px;
+        padding: 10px 5px;
     }
 
-    .card {
+    main {
+        margin-left: 150px;
+    }
+
+    nav {
+        padding: 10px 5px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    section {
+        padding: 20px 10px;
+    }
+
+    .imagen {
         width: 100%;
-        max-width: 280px;
+        max-width: 100%;
+        height: 250px;
     }
 
-    .card img {
-        height: 160px;
-    }
-
-    .comprobar {
-        margin-top: 25px;
+    .imagen img {
+        object-fit: contain;
     }
 }
